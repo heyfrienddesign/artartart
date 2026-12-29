@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ART ART ART — Coming Soon</title>
+  <meta name="description" content="ART ART ART — coming soon at artartart.org" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Helvetica Neue,Helvetica,Arial Black,sans-serif' font-weight='900' font-size='24' letter-spacing='-1'%3EART%3C/text%3E%3C/svg%3E"
+  />
+  <style>
+    @font-face {
+      font-family: "Helvetica Neue Black Wide";
+      src:
+        local("Helvetica Neue Black Extended"),
+        local("HelveticaNeue-BlackExt"),
+        local("Helvetica Neue LT Pro 93 Black Extended"),
+        local("HelveticaNeueLTPro-BlkEx"),
+        local("Helvetica Neue LT Std 93 Black Extended"),
+        local("HelveticaNeueLTStd-BlkEx"),
+        local("Helvetica Neue 93 Black Extended"),
+        local("Helvetica Neue Black"),
+        local("HelveticaNeue-Black");
+      font-weight: 900;
+      font-style: normal;
+      font-stretch: expanded;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Helvetica Neue Black Wide", "Helvetica Neue Black Extended", "HelveticaNeue-BlackExt", "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .wall {
+      position: fixed;
+      inset: -6vh 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      user-select: none;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ribbon {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      white-space: nowrap;
+      font-family: "Helvetica Neue Black Wide", "Helvetica Neue Black Extended", "HelveticaNeue-BlackExt", "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+      font-weight: 900;
+      font-stretch: expanded;
+      font-size: clamp(3.2rem, 8.8vw, 7.6rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .ribbon span {
+      display: inline-block;
+      padding-right: 0.24em;
+    }
+
+    .ribbon--ltr {
+      animation: drift-ltr 22s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    .ribbon--rtl {
+      animation: drift-rtl 22s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    @keyframes drift-ltr {
+      0% {
+        transform: translate3d(-4%, 0, 0);
+      }
+      100% {
+        transform: translate3d(4%, 0, 0);
+      }
+    }
+
+    @keyframes drift-rtl {
+      0% {
+        transform: translate3d(4%, 0, 0);
+      }
+      100% {
+        transform: translate3d(-4%, 0, 0);
+      }
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      z-index: 10;
+    }
+
+    .card {
+      background: #000000;
+      color: #ffffff;
+      padding: clamp(2rem, 5.5vw, 3.75rem) clamp(2.5rem, 7vw, 5.5rem);
+      text-align: center;
+      max-width: min(92vw, 44rem);
+    }
+
+    .card h1 {
+      font-family: "Helvetica Neue Black Wide", "Helvetica Neue Black Extended", "HelveticaNeue-BlackExt", "Helvetica Neue", Helvetica, "Arial Black", Arial, sans-serif;
+      font-weight: 900;
+      font-stretch: expanded;
+      font-size: clamp(1.6rem, 4.2vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .card .sub {
+      display: block;
+      margin-top: 0.55em;
+      font-family: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      font-stretch: expanded;
+      font-size: clamp(0.9rem, 1.7vw, 1.2rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ribbon--ltr,
+      .ribbon--rtl {
+        animation: none;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wall" id="wall" aria-hidden="true"></div>
+
+  <main class="overlay">
+    <section class="card" aria-label="ART ART ART coming soon">
+      <h1>ART ART ART<span class="sub">coming soon</span></h1>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var wall = document.getElementById("wall");
+      var lastW = 0;
+      var lastH = 0;
+      var resizeTimer = null;
+
+      function buildWall() {
+        var vw = Math.max(window.innerWidth, 320);
+        var vh = Math.max(window.innerHeight, 320);
+        if (Math.abs(vw - lastW) < 40 && Math.abs(vh - lastH) < 80) return;
+        lastW = vw;
+        lastH = vh;
+
+        var fontSize = Math.min(Math.max(vw * 0.088, 51.2), 121.6);
+        var rowHeight = fontSize * 0.88;
+        var rowCount = Math.ceil((vh * 1.25) / rowHeight) + 2;
+
+        // Wide enough that +/- 4% travel never exposes an edge
+        var approxWordWidth = fontSize * 2.15;
+        var wordsPerRow = Math.ceil((vw * 1.7) / approxWordWidth) + 4;
+
+        var frag = document.createDocumentFragment();
+        var wordMarkup = "";
+        for (var w = 0; w < wordsPerRow; w++) {
+          wordMarkup += "<span>ART</span>";
+        }
+
+        for (var r = 0; r < rowCount; r++) {
+          var row = document.createElement("div");
+          row.className = "ribbon " + (r % 2 === 0 ? "ribbon--ltr" : "ribbon--rtl");
+          row.innerHTML = wordMarkup;
+          frag.appendChild(row);
+        }
+
+        wall.innerHTML = "";
+        wall.appendChild(frag);
+      }
+
+      buildWall();
+
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(buildWall, 150);
+      });
+    })();
+  </script>
+</body>
+</html>
